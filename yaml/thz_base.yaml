@@ -196,6 +196,14 @@ button:
             queueTransmission(CanNode::Kessel, Property::kRESET_FILTER, 1U);
             scheduleRequest(CanNode::Kessel, Property::kLAUFZEIT_FILTER_TAGE, std::chrono::seconds(30));
 
+  - platform: template
+    name: "Reset Errors"
+    on_press:
+        lambda: |-
+            queueTransmission(CanNode::Kessel, Property::kRESET_ERRORS, 1U);
+            scheduleRequest(CanNode::Kessel, Property::kFEHLERMELDUNG, std::chrono::seconds(30));
+            scheduleRequest(CanNode::Kessel, Property::kBETRIEBS_STATUS, std::chrono::seconds(30));
+
 #########################################
 #                                       #
 #   Packages                            #

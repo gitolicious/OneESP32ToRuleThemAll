@@ -156,6 +156,7 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(PUMPENDREHZAHL_HEIZEN, 0x02cb, Type::et_dec_val);
     PROPERTY(PUMPENDREHZAHL_WW, 0x02cc, Type::et_dec_val);
     PROPERTY(RESET_FILTER, 0x033b, Type::et_bool);
+    PROPERTY(RESET_ERRORS, 0x05f0, Type::et_bool);
     PROPERTY(LAUFZEIT_FILTER_TAGE, 0x0341);
     PROPERTY(WAERMEERTRAG_RUECKGE_TAG_WH, 0x03ae);
     PROPERTY(WAERMEERTRAG_RUECKGE_TAG_KWH, 0x03af);
