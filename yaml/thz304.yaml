@@ -361,35 +361,35 @@ packages:
   #########################################
   RAUMSOLLTEMP_TAG:                    !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_TAG", target: "HK1", writable: "true" }}
   RAUMSOLLTEMP_NACHT:                  !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_NACHT", target: "HK1", writable: "true" }}
-  RAUMSOLLTEMP_BEREITSCHAFT_HK1:       !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_BEREITSCHAFT_HK1", target: "HK1", writable: "true" }}
-  HEIZKREISSOLL_HAND_HK1:              !include { file: templates/wp_number.yaml, vars: { property: "HEIZKREISSOLL_HAND_HK1", target: "HK1", min: "10.0", max: "65.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
+  RAUMSOLLTEMP_BEREITSCHAFT_HK1:       !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_BEREITSCHAFT"     , name_suffix: "_HK1", target: "HK1", writable: "true" }}
+  HEIZKREISSOLL_HAND_HK1:              !include { file: templates/wp_number.yaml, vars: { property: "HEIZKREISSOLL_HAND"     , name_suffix: "_HK1", target: "HK1", min: "10.0", max: "65.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
 
   #########################################
   #   Settings - Heating - Room Temperatures HK2   #
   #########################################
-  RAUMSOLLTEMP_BEREITSCHAFT_HK2:       !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_BEREITSCHAFT_HK2", target: "HK2", writable: "true" }}
-  HEIZKREISSOLL_HAND_HK2:              !include { file: templates/wp_number.yaml, vars: { property: "HEIZKREISSOLL_HAND_HK2", target: "HK2", min: "10.0", max: "65.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
+  RAUMSOLLTEMP_BEREITSCHAFT_HK2:       !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_BEREITSCHAFT"     , name_suffix: "_HK2", target: "HK2", writable: "true" }}
+  HEIZKREISSOLL_HAND_HK2:              !include { file: templates/wp_number.yaml, vars: { property: "HEIZKREISSOLL_HAND"     , name_suffix: "_HK2", target: "HK2", min: "10.0", max: "65.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
 
   #########################################
   #   Settings - Heating - Heating Curve HK1   #
   #########################################
   # already defined in txx_base.yaml
-  # STEIGUNG_HK1:                        !include { file: templates/wp_number.yaml, vars: { property: "STEIGUNG_HK1", target: "HK1", min: "0.0", max: "5.0", step: "0.01", unit: "", icon: "mdi:valve", accuracy_decimals: "2" }}
-  FUSSPUNKT_HK1:                       !include { file: templates/wp_number.yaml, vars: { property: "FUSSPUNKT_HK1", target: "HK1", min: "0", max: "20", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
+  # STEIGUNG_HK1:                        !include { file: templates/wp_number.yaml, vars: { property: "STEIGUNG"    , name_suffix: "_HK1", target: "HK1", min: "0.0", max: "5.0", step: "0.01", unit: "", icon: "mdi:valve", accuracy_decimals: "2" }}
+  FUSSPUNKT_HK1:                       !include { file: templates/wp_number.yaml, vars: { property: "FUSSPUNKT"    , name_suffix: "_HK1", target: "HK1", min: "0", max: "20", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
   # already defined in txx_base.yaml
   # RAUMEINFLUSS:                        !include { file: templates/wp_number.yaml, vars: { property: "RAUMEINFLUSS", target: "HK1" }}
-  ANTEIL_VORLAUF_HK1:                  !include { file: templates/wp_number.yaml, vars: { property: "ANTEIL_VORLAUF_HK1", target: "HK1", min: "0.0", max: "100.0", unit: "%", icon: "mdi:percent-box" }}
-  SOLLWERT_MAX_HK1:                    !include { file: templates/wp_number.yaml, vars: { property: "SOLLWERT_MAX_HK1", target: "HK1", min: "10.0", max: "65.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
-  SOLLWERT_MIN_HK1:                    !include { file: templates/wp_number.yaml, vars: { property: "SOLLWERT_MIN_HK1", target: "HK1", min: "0.0", max: "40.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
+  ANTEIL_VORLAUF_HK1:                  !include { file: templates/wp_number.yaml, vars: { property: "ANTEIL_VORLAUF"     , name_suffix: "_HK1", target: "HK1", min: "0.0", max: "100.0", unit: "%", icon: "mdi:percent-box" }}
+  SOLLWERT_MAX_HK1:                    !include { file: templates/wp_number.yaml, vars: { property: "SOLLWERT_MAX"    , name_suffix: "_HK1", target: "HK1", min: "10.0", max: "65.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
+  SOLLWERT_MIN_HK1:                    !include { file: templates/wp_number.yaml, vars: { property: "SOLLWERT_MIN"    , name_suffix: "_HK1", target: "HK1", min: "0.0", max: "40.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
 
   #########################################
   #   Settings - Heating - Heating Curve HK2   #
   #########################################
-  STEIGUNG_HK2:                        !include { file: templates/wp_number.yaml, vars: { property: "STEIGUNG_HK2", target: "HK2", min: "0.0", max: "5.0", step: "0.01", unit: "", icon: "mdi:valve", accuracy_decimals: "2" }}
-  FUSSPUNKT_HK2:                       !include { file: templates/wp_number.yaml, vars: { property: "FUSSPUNKT_HK2", target: "HK2", min: "0", max: "20", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
-  ANTEIL_VORLAUF_HK2:                  !include { file: templates/wp_number.yaml, vars: { property: "ANTEIL_VORLAUF_HK2", target: "HK2", min: "0.0", max: "100.0", unit: "%", icon: "mdi:percent-box" }}
-  SOLLWERT_MAX_HK2:                    !include { file: templates/wp_number.yaml, vars: { property: "SOLLWERT_MAX_HK2", target: "HK2", min: "10.0", max: "65.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
-  SOLLWERT_MIN_HK2:                    !include { file: templates/wp_number.yaml, vars: { property: "SOLLWERT_MIN_HK2", target: "HK2", min: "0.0", max: "40.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
+  STEIGUNG_HK2:                        !include { file: templates/wp_number.yaml, vars: { property: "STEIGUNG"    , name_suffix: "_HK2", target: "HK2", min: "0.0", max: "5.0", step: "0.01", unit: "", icon: "mdi:valve", accuracy_decimals: "2" }}
+  FUSSPUNKT_HK2:                       !include { file: templates/wp_number.yaml, vars: { property: "FUSSPUNKT"    , name_suffix: "_HK2", target: "HK2", min: "0", max: "20", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
+  ANTEIL_VORLAUF_HK2:                  !include { file: templates/wp_number.yaml, vars: { property: "ANTEIL_VORLAUF"     , name_suffix: "_HK2", target: "HK2", min: "0.0", max: "100.0", unit: "%", icon: "mdi:percent-box" }}
+  SOLLWERT_MAX_HK2:                    !include { file: templates/wp_number.yaml, vars: { property: "SOLLWERT_MAX"    , name_suffix: "_HK2", target: "HK2", min: "10.0", max: "65.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
+  SOLLWERT_MIN_HK2:                    !include { file: templates/wp_number.yaml, vars: { property: "SOLLWERT_MIN"    , name_suffix: "_HK2", target: "HK2", min: "0.0", max: "40.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
 
   #########################################
   #   Settings - Heating - Basic Settings   #
