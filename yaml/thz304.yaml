@@ -329,9 +329,17 @@ packages:
   # internal scaled property of the MWh combined sensor below
   # WAERMEERTRAG_2WE_HEIZ_SUM_KWH:       !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEERTRAG_2WE_HEIZ_SUM_KWH", update_interval: $interval_once_in_a_while, unit: "kWh", icon: "mdi:fire", state_class: "total_increasing" }}
   WAERMEERTRAG_2WE_HEIZ_SUMME_MWH:     !include { file: templates/wp_generic_combined.yaml, vars: { sensor_name: "WAERMEERTRAG_2WE_HEIZ_SUMME_MWH", scaled_property: "WAERMEERTRAG_2WE_HEIZ_SUM_KWH", property: "WAERMEERTRAG_2WE_HEIZ_SUM_MWH", unit: "MWh", accuracy_decimals: "3", icon: "mdi:fire", state_class: "total_increasing" }}
+  # already defined in txx_base.yaml (raw IDs are internal to the combined daily sensor)
+  # WAERMEERTRAG_2WE_HEIZ_TAG_WH:        !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEERTRAG_2WE_HEIZ_TAG_WH", update_interval: $interval_once_in_a_while, unit: "Wh", icon: "mdi:fire" }}
+  # WAERMEERTRAG_2WE_HEIZ_TAG_KWH:       !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEERTRAG_2WE_HEIZ_TAG_KWH", update_interval: $interval_once_in_a_while, unit: "kWh", icon: "mdi:fire" }}
+  WAERMEERTRAG_2WE_HEIZ_TAG_SUMME_KWH: !include { file: templates/wp_daily_energy_combined.yaml, vars: { sensor_name: "WAERMEERTRAG_2WE_HEIZ_TAG_SUMME_KWH", property_wh: "WAERMEERTRAG_2WE_HEIZ_TAG_WH", property_kwh: "WAERMEERTRAG_2WE_HEIZ_TAG_KWH" }}
   # internal scaled property of the MWh combined sensor below
   # WAERMEERTRAG_2WE_WW_SUM_KWH:         !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEERTRAG_2WE_WW_SUM_KWH", update_interval: $interval_once_in_a_while, unit: "kWh", icon: "mdi:fire", state_class: "total_increasing" }}
   WAERMEERTRAG_2WE_WW_SUMME_MWH:       !include { file: templates/wp_generic_combined.yaml, vars: { sensor_name: "WAERMEERTRAG_2WE_WW_SUMME_MWH", scaled_property: "WAERMEERTRAG_2WE_WW_SUM_KWH", property: "WAERMEERTRAG_2WE_WW_SUM_MWH", unit: "MWh", accuracy_decimals: "3", icon: "mdi:fire", state_class: "total_increasing" }}
+  # already defined in txx_base.yaml (raw IDs are internal to the combined daily sensor)
+  # WAERMEERTRAG_2WE_WW_TAG_WH:          !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEERTRAG_2WE_WW_TAG_WH", update_interval: $interval_once_in_a_while, unit: "Wh", icon: "mdi:fire" }}
+  # WAERMEERTRAG_2WE_WW_TAG_KWH:         !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEERTRAG_2WE_WW_TAG_KWH", update_interval: $interval_once_in_a_while, unit: "kWh", icon: "mdi:fire" }}
+  WAERMEERTRAG_2WE_WW_TAG_SUMME_KWH:   !include { file: templates/wp_daily_energy_combined.yaml, vars: { sensor_name: "WAERMEERTRAG_2WE_WW_TAG_SUMME_KWH"  , property_wh: "WAERMEERTRAG_2WE_WW_TAG_WH"   , property_kwh: "WAERMEERTRAG_2WE_WW_TAG_KWH"   }}
   # already defined in txx_base.yaml (raw IDs are internal to the combined daily sensor)
   # WAERMEERTRAG_RUECKGE_TAG_WH:         !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEERTRAG_RUECKGE_TAG_WH", update_interval: $interval_once_in_a_while, unit: "Wh", icon: "mdi:fire" }}
   # WAERMEERTRAG_RUECKGE_TAG_KWH:        !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEERTRAG_RUECKGE_TAG_KWH", update_interval: $interval_once_in_a_while, unit: "kWh", icon: "mdi:fire" }}

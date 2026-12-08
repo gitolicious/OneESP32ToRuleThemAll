@@ -212,6 +212,11 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(DRUCK_NIEDERDRUCK, 0x07a7, Type::et_cent_val);
     PROPERTY(WAERMEERTRAG_2WE_WW_SUM_KWH, 0x0924);
     PROPERTY(WAERMEERTRAG_2WE_WW_SUM_MWH, 0x0925, Type::et_double_val);
+    // Experimental: daily 2-way energy values for THZ_304 - verify with heat pump
+    PROPERTY(WAERMEERTRAG_2WE_WW_TAG_WH, 0x0922);
+    PROPERTY(WAERMEERTRAG_2WE_WW_TAG_KWH, 0x0923, Type::et_double_val);
+    PROPERTY(WAERMEERTRAG_2WE_HEIZ_TAG_WH, 0x0926);
+    PROPERTY(WAERMEERTRAG_2WE_HEIZ_TAG_KWH, 0x0927, Type::et_double_val);
     PROPERTY(HEIZ_KUEHL_LEISTUNG, 0xc0ee, Type::et_cent_val);
     PROPERTY(ABLUFTFEUCHTE, 0xc0ef);
     PROPERTY(VERDICHTER_STARTS, 0xc0f4);
@@ -240,10 +245,6 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(MOTORLEISTUNG, 0x06a0, Type::et_cent_val);
     PROPERTY(MOTORSPANNUNG, 0x06a1);
     PROPERTY(INVERTERTEMPERATUR, 0x06a2, Type::et_dec_val);
-    PROPERTY(WAERMEERTRAG_2WE_WW_TAG_WH, 0x0922);
-    PROPERTY(WAERMEERTRAG_2WE_WW_TAG_KWH, 0x0923, Type::et_double_val);
-    PROPERTY(WAERMEERTRAG_2WE_HEIZ_TAG_WH, 0x0926);
-    PROPERTY(WAERMEERTRAG_2WE_HEIZ_TAG_KWH, 0x0927, Type::et_double_val);
     PROPERTY(LEISTUNG_AUSLEGUNG_HEIZUNG, 0xc0f1);
     PROPERTY(ABLUFT_TAUPUNKT, 0xc0f6, Type::et_dec_val);
     PROPERTY(LAUFZEIT_FILTER, 0xc111);
