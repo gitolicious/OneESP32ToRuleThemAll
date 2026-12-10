@@ -296,7 +296,7 @@ struct Property : public oe32trta::detail::Property {
     // Additional THZ 304 eco attributes exposed by yaml/thz304.yaml
     PROPERTY(MAXVORLAUFTEMP_HZ, 0x0027, Type::et_dec_val);
     PROPERTY(FEUCHTE_HYSTERESE, 0x008e);
-    PROPERTY(DAEMPFUNG_AUSSENTEMP, 0x010c);
+    PROPERTY(DAEMPFUNG_AUSSENTEMP, 0x010c, Type::et_little_endian);
     PROPERTY(GERAETEKENNUNG, 0x0148);
     PROPERTY(INTEGRALANTEIL, 0x0162);
     PROPERTY(MAX_DAUER_WW_ERZEUGUNG, 0x0180);
