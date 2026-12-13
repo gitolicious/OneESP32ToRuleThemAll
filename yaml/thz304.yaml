@@ -266,6 +266,8 @@ packages:
   # VORLAUFISTTEMP:                      !include { file: templates/wp_temperature.yaml, vars: { property: "VORLAUFISTTEMP", target: "HK1", update_interval: $interval_medium }}
   # already defined in txx_base.yaml
   # VORLAUFSOLLTEMP:                     !include { file: templates/wp_temperature.yaml, vars: { property: "VORLAUFSOLLTEMP", target: "HK1" }}
+  VORLAUFISTTEMP_HK2:                  !include { file: templates/wp_temperature.yaml, vars: { property: "VORLAUFISTTEMP", target: "HK2", update_interval: $interval_medium, name_suffix: "_HK2" }}
+  VORLAUFSOLLTEMP_HK2:                 !include { file: templates/wp_temperature.yaml, vars: { property: "VORLAUFSOLLTEMP", target: "HK2", name_suffix: "_HK2" }}
   SAMMLERISTTEMP:                      !include { file: templates/wp_temperature.yaml, vars: { property: "SAMMLERISTTEMP", update_interval: $interval_medium }}
   # already defined in txx_base.yaml
   # RUECKLAUFISTTEMP:                    !include { file: templates/wp_temperature.yaml, vars: { property: "RUECKLAUFISTTEMP", update_interval: $interval_medium }}
