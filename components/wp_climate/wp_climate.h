@@ -116,12 +116,12 @@ class Heating : public CustomClimate {
     // Full features
     template <typename Sensor, typename BinarySensor>
     Heating(Sensor* current_temperature_sensor, Sensor* target_temperature_sensor, BinarySensor* heating_sensor,
-            BinarySensor* cooling_sensor, BinarySensor* fan_sensor, const Property targetHeatingTemperature,
-            const Property targetCoolingTemperature)
+            BinarySensor* cooling_sensor, BinarySensor* fan_sensor, const CanNode* targetNode,
+            const Property targetHeatingTemperature, const Property targetCoolingTemperature)
         : CustomClimate({climate::CLIMATE_MODE_COOL, climate::CLIMATE_MODE_HEAT, climate::CLIMATE_MODE_FAN_ONLY,
                          climate::CLIMATE_MODE_OFF},
                         {climate::CLIMATE_PRESET_NONE, climate::CLIMATE_PRESET_HOME, climate::CLIMATE_PRESET_AWAY},
-                        {std::make_pair(CanNode::HK1, targetHeatingTemperature),
+                        {std::make_pair(targetNode, targetHeatingTemperature),
                          std::make_pair(CanNode::HK1, targetCoolingTemperature),
                          std::make_pair(CanNode::HK2, targetCoolingTemperature)}) {
         register_current_temperature_callback(current_temperature_sensor);
@@ -134,10 +134,10 @@ class Heating : public CustomClimate {
     // Heating + Fan
     template <typename Sensor, typename BinarySensor>
     Heating(Sensor* current_temperature_sensor, Sensor* target_temperature_sensor, BinarySensor* heating_sensor,
-            BinarySensor* fan_sensor, const Property targetHeatingTemperature)
+            BinarySensor* fan_sensor, const CanNode* targetNode, const Property targetHeatingTemperature)
         : CustomClimate({climate::CLIMATE_MODE_HEAT, climate::CLIMATE_MODE_FAN_ONLY, climate::CLIMATE_MODE_OFF},
                         {climate::CLIMATE_PRESET_NONE, climate::CLIMATE_PRESET_HOME, climate::CLIMATE_PRESET_AWAY},
-                        {std::make_pair(CanNode::HK1, targetHeatingTemperature)}) {
+                        {std::make_pair(targetNode, targetHeatingTemperature)}) {
         register_current_temperature_callback(current_temperature_sensor);
         register_target_temperature_callback(target_temperature_sensor);
         register_heating_callback(heating_sensor);
@@ -147,10 +147,10 @@ class Heating : public CustomClimate {
     // Basic Heating Only
     template <typename Sensor, typename BinarySensor>
     Heating(Sensor* current_temperature_sensor, Sensor* target_temperature_sensor, BinarySensor* heating_sensor,
-            const Property targetHeatingTemperature)
+            const CanNode* targetNode, const Property targetHeatingTemperature)
         : CustomClimate({climate::CLIMATE_MODE_HEAT, climate::CLIMATE_MODE_OFF},
                         {climate::CLIMATE_PRESET_NONE, climate::CLIMATE_PRESET_HOME, climate::CLIMATE_PRESET_AWAY},
-                        {std::make_pair(CanNode::HK1, targetHeatingTemperature)}) {
+                        {std::make_pair(targetNode, targetHeatingTemperature)}) {
         register_current_temperature_callback(current_temperature_sensor);
         register_target_temperature_callback(target_temperature_sensor);
         register_heating_callback(heating_sensor);
@@ -161,10 +161,10 @@ class HotWater : public CustomClimate {
    public:
     template <typename Sensor, typename BinarySensor>
     HotWater(Sensor* current_temperature_sensor, Sensor* target_temperature_sensor, BinarySensor* heating_sensor,
-             const Property targetTemperature)
+             const CanNode* targetNode, const Property targetTemperature)
         : CustomClimate({climate::CLIMATE_MODE_HEAT, climate::CLIMATE_MODE_OFF},
                         {climate::CLIMATE_PRESET_COMFORT, climate::CLIMATE_PRESET_ECO, climate::CLIMATE_PRESET_AWAY},
-                        {std::make_pair(CanNode::Kessel, targetTemperature)}) {
+                        {std::make_pair(targetNode, targetTemperature)}) {
         register_current_temperature_callback(current_temperature_sensor);
         register_target_temperature_callback(target_temperature_sensor);
         register_heating_callback(heating_sensor);

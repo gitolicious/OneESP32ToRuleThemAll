@@ -16,15 +16,30 @@ CONF_COOLING = "cooling"
 CONF_FAN = "fan"
 CONF_TARGET_PROPERTY = "target_property"
 CONF_COOL_PROPERTY = "cool_property"
+CONF_TARGET_NODE = "target_node"
+
+TARGET_NODE_MAP = {
+    "HK1": "HK1",
+    "HK2": "HK2",
+    "KESSEL": "Kessel",
+    "HEIZMODUL": "Heizmodul",
+    "MANAGER": "Manager",
+    "ESPCLIENT": "ESPClient",
+    "FET": "FET",
+    "MFG": "MFG",
+}
 
 HEATING_SCHEMA = climate.climate_schema(Heating).extend({
     cv.Required(CONF_CURRENT_TEMP): cv.use_id(sensor.Sensor),
-    cv.Required(CONF_TARGET_TEMP): cv.use_id(sensor.Sensor), 
+    cv.Required(CONF_TARGET_TEMP): cv.use_id(sensor.Sensor),
     cv.Required(CONF_HEATING): cv.use_id(binary_sensor.BinarySensor),
     cv.Optional(CONF_COOLING): cv.use_id(binary_sensor.BinarySensor),
     cv.Optional(CONF_FAN): cv.use_id(binary_sensor.BinarySensor),
     cv.Required(CONF_TARGET_PROPERTY): cv.string,
     cv.Optional(CONF_COOL_PROPERTY): cv.string,
+    cv.Optional(CONF_TARGET_NODE, default="HK1"): cv.one_of(
+        *TARGET_NODE_MAP.keys(), upper=True
+    ),
 }).extend(cv.COMPONENT_SCHEMA)
 
 HOT_WATER_SCHEMA = climate.climate_schema(HotWater).extend({
@@ -32,6 +47,9 @@ HOT_WATER_SCHEMA = climate.climate_schema(HotWater).extend({
     cv.Required(CONF_TARGET_TEMP): cv.use_id(sensor.Sensor),
     cv.Required(CONF_HEATING): cv.use_id(binary_sensor.BinarySensor),
     cv.Required(CONF_TARGET_PROPERTY): cv.string,
+    cv.Optional(CONF_TARGET_NODE, default="KESSEL"): cv.one_of(
+        *TARGET_NODE_MAP.keys(), upper=True
+    ),
 }).extend(cv.COMPONENT_SCHEMA)
 
 CONFIG_SCHEMA = cv.typed_schema({
@@ -44,23 +62,24 @@ async def to_code(config):
     target_temp = await cg.get_variable(config[CONF_TARGET_TEMP])
     heating_sens = await cg.get_variable(config[CONF_HEATING])
     target_prop = cg.RawExpression(f"Property::{config[CONF_TARGET_PROPERTY]}")
+    target_node = cg.RawExpression(f"CanNode::{TARGET_NODE_MAP[config[CONF_TARGET_NODE]]}")
 
     if config[CONF_TYPE] == "heating":
         has_cool = CONF_COOLING in config
         has_fan = CONF_FAN in config
-        
+
         if has_cool and has_fan and CONF_COOL_PROPERTY in config:
             cool_sens = await cg.get_variable(config[CONF_COOLING])
             fan_sens = await cg.get_variable(config[CONF_FAN])
             cool_prop = cg.RawExpression(f"Property::{config[CONF_COOL_PROPERTY]}")
-            var = cg.new_Pvariable(config[CONF_ID], current_temp, target_temp, heating_sens, cool_sens, fan_sens, target_prop, cool_prop)
+            var = cg.new_Pvariable(config[CONF_ID], current_temp, target_temp, heating_sens, cool_sens, fan_sens, target_node, target_prop, cool_prop)
         elif has_fan and not has_cool:
             fan_sens = await cg.get_variable(config[CONF_FAN])
-            var = cg.new_Pvariable(config[CONF_ID], current_temp, target_temp, heating_sens, fan_sens, target_prop)
+            var = cg.new_Pvariable(config[CONF_ID], current_temp, target_temp, heating_sens, fan_sens, target_node, target_prop)
         else:
-            var = cg.new_Pvariable(config[CONF_ID], current_temp, target_temp, heating_sens, target_prop)
+            var = cg.new_Pvariable(config[CONF_ID], current_temp, target_temp, heating_sens, target_node, target_prop)
     else:
-        var = cg.new_Pvariable(config[CONF_ID], current_temp, target_temp, heating_sens, target_prop)
+        var = cg.new_Pvariable(config[CONF_ID], current_temp, target_temp, heating_sens, target_node, target_prop)
 
     await cg.register_component(var, config)
     await climate.register_climate(var, config)

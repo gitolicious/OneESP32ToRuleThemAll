@@ -114,7 +114,7 @@ sensor:
 #########################################
 climate:
   - platform: wp_climate
-    name: "Heating Day"
+    name: "Heating Day HK1"
     type: heating
     current_temp: RAUMISTTEMP
     target_temp: RAUMSOLLTEMP_TAG
@@ -129,13 +129,45 @@ climate:
         current_temperature: 0.1
 
   - platform: wp_climate
-    name: "Heating Night"
+    name: "Heating Night HK1"
     type: heating
     current_temp: RAUMISTTEMP
     target_temp: RAUMSOLLTEMP_NACHT
     heating: HEIZEN
     fan: LUEFTUNG
     target_property: kRAUMSOLLTEMP_NACHT
+    visual:
+      min_temperature: 10.0
+      max_temperature: 30.0
+      temperature_step:
+        target_temperature: 0.1
+        current_temperature: 0.1
+
+  - platform: wp_climate
+    name: "Heating Day HK2"
+    type: heating
+    current_temp: RAUMISTTEMP_HK2
+    target_temp: RAUMSOLLTEMP_TAG_HK2
+    heating: HEIZEN
+    fan: LUEFTUNG
+    target_property: kRAUMSOLLTEMP_TAG
+    target_node: HK2
+    visual:
+      min_temperature: 10.0
+      max_temperature: 30.0
+      temperature_step:
+        target_temperature: 0.1
+        current_temperature: 0.1
+
+  - platform: wp_climate
+    name: "Heating Night HK2"
+    type: heating
+    current_temp: RAUMISTTEMP_HK2
+    target_temp: RAUMSOLLTEMP_NACHT_HK2
+    heating: HEIZEN
+    fan: LUEFTUNG
+    target_property: kRAUMSOLLTEMP_NACHT
+    target_node: HK2
     visual:
       min_temperature: 10.0
       max_temperature: 30.0
