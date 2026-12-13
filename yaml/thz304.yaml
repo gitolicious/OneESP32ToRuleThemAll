@@ -384,6 +384,8 @@ packages:
   ##################################################
   #    Settings - Heating - Room Temperatures HK2  #
   ##################################################
+  RAUMSOLLTEMP_TAG_HK2:                !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_TAG", name_suffix: "_HK2", target: "HK2", writable: "true" }}
+  RAUMSOLLTEMP_NACHT_HK2:              !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_NACHT", name_suffix: "_HK2", target: "HK2", writable: "true" }}
   RAUMSOLLTEMP_BEREITSCHAFT_HK2:       !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_BEREITSCHAFT"     , name_suffix: "_HK2", target: "HK2", writable: "true" }}
   HEIZKREISSOLL_HAND_HK2:              !include { file: templates/wp_number.yaml, vars: { property: "HEIZKREISSOLL_HAND"     , name_suffix: "_HK2", target: "HK2", min: "10.0", max: "65.0", step: "0.1", unit: "°C", icon: "mdi:temperature-celsius", accuracy_decimals: "1" }}
 
